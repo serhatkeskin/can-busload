@@ -1,0 +1,314 @@
+VERSION ""
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	BO_TX_BU_
+
+BS_:
+
+BU_: EMS TCU ESC EPS BSG BMS48 GW Tester
+
+
+BO_ 160 ESC_WheelSpeeds: 8 ESC
+ SG_ WheelSpeedFL : 0|12@1+ (0.0625,0) [0|255.938] "km/h" EMS,TCU,EPS,GW
+ SG_ WheelSpeedFR : 12|12@1+ (0.0625,0) [0|255.938] "km/h" EMS,TCU,EPS,GW
+ SG_ WheelSpeedRL : 24|12@1+ (0.0625,0) [0|255.938] "km/h" EMS,TCU,EPS,GW
+ SG_ WheelSpeedRR : 36|12@1+ (0.0625,0) [0|255.938] "km/h" EMS,TCU,EPS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,TCU,EPS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,TCU,EPS,GW
+
+BO_ 164 ESC_WheelPulses: 8 ESC
+ SG_ PulseCountFL : 0|10@1+ (1,0) [0|1023] "" EMS,TCU,GW
+ SG_ PulseCountFR : 10|10@1+ (1,0) [0|1023] "" EMS,TCU,GW
+ SG_ PulseCountRL : 20|10@1+ (1,0) [0|1023] "" EMS,TCU,GW
+ SG_ PulseCountRR : 30|10@1+ (1,0) [0|1023] "" EMS,TCU,GW
+ SG_ DirectionFL : 40|2@1+ (1,0) [0|3] "" EMS,TCU,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,TCU,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,TCU,GW
+
+BO_ 168 ESC_YawRate: 8 ESC
+ SG_ YawRate : 0|16@1- (0.01,0) [-327.68|327.67] "deg/s" EPS,GW
+ SG_ LateralAccel : 16|16@1- (0.001,0) [-32.768|32.767] "g" EPS,GW
+ SG_ LongitudinalAccel : 32|12@1- (0.002,0) [-4.096|4.094] "g" EPS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EPS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EPS,GW
+
+BO_ 176 ESC_BrakePressure: 6 ESC
+ SG_ MasterCylinderPressure : 0|12@1+ (0.1,0) [0|409.5] "bar" EMS,TCU,GW
+ SG_ BrakePedalPressed : 12|1@1+ (1,0) [0|1] "" EMS,TCU,GW
+ SG_ AbsActive : 13|1@1+ (1,0) [0|1] "" EMS,TCU,GW
+ SG_ EbdActive : 14|1@1+ (1,0) [0|1] "" EMS,TCU,GW
+ SG_ AliveCounter : 32|4@1+ (1,0) [0|15] "" EMS,TCU,GW
+ SG_ Crc : 40|8@1+ (1,0) [0|255] "" EMS,TCU,GW
+
+BO_ 180 EPS_SteeringAngle: 8 EPS
+ SG_ SteeringAngle : 0|16@1- (0.1,0) [-3276.8|3276.7] "deg" ESC,GW
+ SG_ SteeringSpeed : 16|12@1+ (1,0) [0|4095] "deg/s" ESC,GW
+ SG_ DriverTorque : 28|12@1- (0.01,0) [-20.48|20.47] "Nm" ESC,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" ESC,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" ESC,GW
+
+BO_ 184 BSG_Torque: 8 BSG
+ SG_ ActualTorque : 0|12@1+ (0.1,-200) [-200|209.5] "Nm" EMS,GW
+ SG_ TorqueLimitMotor : 12|12@1+ (0.1,0) [0|409.5] "Nm" EMS,GW
+ SG_ TorqueLimitGenerator : 24|12@1+ (0.1,-400) [-400|9.5] "Nm" EMS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,GW
+
+BO_ 192 EMS_Torque: 8 EMS
+ SG_ ActualTorque : 0|12@1+ (0.5,-500) [-500|1547.5] "Nm" TCU,ESC,BSG,GW
+ SG_ FrictionTorque : 12|10@1+ (0.5,0) [0|511.5] "Nm" TCU,ESC,BSG,GW
+ SG_ DriverRequestTorque : 22|12@1+ (0.5,-500) [-500|1547.5] "Nm" TCU,ESC,BSG,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" TCU,ESC,BSG,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" TCU,ESC,BSG,GW
+
+BO_ 196 EMS_EngineSpeed: 8 EMS
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.8] "rpm" TCU,ESC,GW
+ SG_ AccelPedalPosition : 16|8@1+ (0.4,0) [0|102] "%" TCU,ESC,GW
+ SG_ ThrottlePosition : 24|8@1+ (0.4,0) [0|102] "%" TCU,ESC,GW
+ SG_ IdleActive : 32|1@1+ (1,0) [0|1] "" TCU,ESC,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" TCU,ESC,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" TCU,ESC,GW
+
+BO_ 208 TCU_GearInfo: 8 TCU
+ SG_ CurrentGear : 0|4@1+ (1,0) [0|15] "" EMS,ESC,GW
+ SG_ TargetGear : 4|4@1+ (1,0) [0|15] "" EMS,ESC,GW
+ SG_ ShiftActive : 8|1@1+ (1,0) [0|1] "" EMS,ESC,GW
+ SG_ SelectorPosition : 9|3@1+ (1,0) [0|7] "" EMS,ESC,GW
+ SG_ OutputShaftSpeed : 16|16@1+ (0.25,0) [0|16383.8] "rpm" EMS,ESC,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,ESC,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,ESC,GW
+
+BO_ 212 TCU_TorqueRequest: 8 TCU
+ SG_ TorqueRequestMax : 0|12@1+ (0.5,-500) [-500|1547.5] "Nm" EMS,GW
+ SG_ TorqueRequestMin : 12|12@1+ (0.5,-500) [-500|1547.5] "Nm" EMS,GW
+ SG_ RequestActive : 24|1@1+ (1,0) [0|1] "" EMS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,GW
+
+BO_ 224 ESC_TorqueIntervention: 8 ESC
+ SG_ TcsTorqueRequest : 0|12@1+ (0.5,-500) [-500|1547.5] "Nm" EMS,TCU,GW
+ SG_ EscTorqueRequest : 12|12@1+ (0.5,-500) [-500|1547.5] "Nm" EMS,TCU,GW
+ SG_ TcsActive : 24|1@1+ (1,0) [0|1] "" EMS,TCU,GW
+ SG_ EscActive : 25|1@1+ (1,0) [0|1] "" EMS,TCU,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,TCU,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" EMS,TCU,GW
+
+BO_ 416 EMS_Status: 8 EMS
+ SG_ EngineState : 0|3@1+ (1,0) [0|7] "" TCU,ESC,GW
+ SG_ MalfunctionLamp : 3|1@1+ (1,0) [0|1] "" TCU,ESC,GW
+ SG_ CruiseActive : 4|1@1+ (1,0) [0|1] "" TCU,ESC,GW
+ SG_ CruiseSetSpeed : 8|8@1+ (1,0) [0|255] "km/h" TCU,ESC,GW
+ SG_ CoolantTemperature : 16|8@1+ (1,-40) [-40|215] "degC" TCU,ESC,GW
+ SG_ OilTemperature : 24|8@1+ (1,-40) [-40|215] "degC" TCU,ESC,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" TCU,ESC,GW
+
+BO_ 432 TCU_Status: 8 TCU
+ SG_ OilTemperature : 0|8@1+ (1,-40) [-40|215] "degC" EMS,GW
+ SG_ ClutchState : 8|2@1+ (1,0) [0|3] "" EMS,GW
+ SG_ DriveMode : 10|3@1+ (1,0) [0|7] "" EMS,GW
+ SG_ LimpHome : 13|1@1+ (1,0) [0|1] "" EMS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,GW
+
+BO_ 448 ESC_Status: 8 ESC
+ SG_ EscOff : 0|1@1+ (1,0) [0|1] "" EMS,TCU,EPS,GW
+ SG_ AbsFault : 1|1@1+ (1,0) [0|1] "" EMS,TCU,EPS,GW
+ SG_ HillHoldActive : 2|1@1+ (1,0) [0|1] "" EMS,TCU,EPS,GW
+ SG_ VehicleSpeed : 16|16@1+ (0.01,0) [0|655.35] "km/h" EMS,TCU,EPS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" EMS,TCU,EPS,GW
+
+BO_ 464 EPS_Status: 4 EPS
+ SG_ EpsState : 0|3@1+ (1,0) [0|7] "" ESC,GW
+ SG_ AssistLevel : 3|5@1+ (1,0) [0|31] "" ESC,GW
+ SG_ Fault : 8|1@1+ (1,0) [0|1] "" ESC,GW
+ SG_ AliveCounter : 16|4@1+ (1,0) [0|15] "" ESC,GW
+
+BO_ 672 EMS_Temperatures: 8 EMS
+ SG_ IntakeAirTemperature : 0|8@1+ (1,-40) [-40|215] "degC" GW
+ SG_ ExhaustTemperature : 8|12@1+ (1,-40) [-40|4055] "degC" GW
+ SG_ AmbientPressure : 20|10@1+ (1,500) [500|1523] "hPa" GW
+ SG_ BatteryVoltage : 32|10@1+ (0.02,0) [0|20.46] "V" GW
+
+BO_ 688 EMS_FuelConsumption: 8 EMS
+ SG_ FuelRate : 0|16@1+ (0.05,0) [0|3276.75] "l/h" GW
+ SG_ FuelLevel : 16|8@1+ (0.5,0) [0|127.5] "%" GW
+ SG_ FuelUsedTrip : 24|24@1+ (0.001,0) [0|16777.2] "l" GW
+
+BO_ 704 TCU_Temperatures: 4 TCU
+ SG_ ClutchTemperature : 0|10@1+ (1,-40) [-40|983] "degC" GW
+ SG_ MotorTemperature : 10|8@1+ (1,-40) [-40|215] "degC" GW
+
+BO_ 768 GW_KeyEvent: 2 GW
+ SG_ KeyPosition : 0|3@1+ (1,0) [0|7] "" EMS,TCU,ESC,EPS,BSG
+ SG_ EventCounter : 8|4@1+ (1,0) [0|15] "" EMS,TCU,ESC,EPS,BSG
+
+BO_ 784 GW_VehicleMode: 2 GW
+ SG_ PowerMode : 0|3@1+ (1,0) [0|7] "" EMS,TCU,ESC,EPS,BSG
+ SG_ CrashDetected : 3|1@1+ (1,0) [0|1] "" EMS,TCU,ESC,EPS,BSG
+ SG_ TransportMode : 4|1@1+ (1,0) [0|1] "" EMS,TCU,ESC,EPS,BSG
+
+BO_ 800 GW_DateTime: 8 GW
+ SG_ UnixTime : 0|32@1+ (1,0) [0|4.29497e+09] "s" EMS,TCU
+ SG_ Odometer : 32|24@1+ (0.1,0) [0|1.67772e+06] "km" EMS,TCU
+
+BO_ 816 GW_OutsideTemperature: 2 GW
+ SG_ OutsideTemperature : 0|10@1+ (0.1,-40) [-40|62.3] "degC" EMS
+
+BO_ 944 EMS_CruiseControl: 4 EMS
+ SG_ CruiseState : 0|3@1+ (1,0) [0|7] "" GW
+ SG_ TargetSpeed : 8|8@1+ (1,0) [0|255] "km/h" GW
+ SG_ SpeedLimiterActive : 16|1@1+ (1,0) [0|1] "" GW
+
+BO_ 960 ESC_ParkingBrake: 4 ESC
+ SG_ ParkBrakeState : 0|3@1+ (1,0) [0|7] "" EMS,TCU,GW
+ SG_ ClampForce : 8|12@1+ (0.01,0) [0|40.95] "kN" EMS,TCU,GW
+
+BO_ 1281 NM_EMS: 8 EMS
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" GW
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" GW
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" GW
+
+BO_ 1282 NM_TCU: 8 TCU
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" GW
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" GW
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" GW
+
+BO_ 1283 NM_ESC: 8 ESC
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" GW
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" GW
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" GW
+
+BO_ 1284 NM_EPS: 8 EPS
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" GW
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" GW
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" GW
+
+BO_ 1285 NM_BSG: 8 BSG
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" GW
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" GW
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" GW
+
+BO_ 1296 NM_GW: 8 GW
+ SG_ SourceNodeId : 0|8@1+ (1,0) [0|255] "" EMS
+ SG_ ControlBitVector : 8|8@1+ (1,0) [0|255] "" EMS
+ SG_ UserData : 16|48@1+ (1,0) [0|2.81475e+14] "" EMS
+
+BO_ 2432631072 BMS48_PackStatus: 8 BMS48
+ SG_ PackVoltage : 0|12@1+ (0.02,0) [0|81.9] "V" BSG,GW
+ SG_ PackCurrent : 12|14@1+ (0.1,-800) [-800|838.3] "A" BSG,GW
+ SG_ StateOfCharge : 26|8@1+ (0.5,0) [0|127.5] "%" BSG,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" BSG,GW
+
+BO_ 2432631328 BMS48_Limits: 8 BMS48
+ SG_ DischargeCurrentLimit : 0|12@1+ (0.25,0) [0|1023.75] "A" BSG,GW
+ SG_ ChargeCurrentLimit : 12|12@1+ (0.25,0) [0|1023.75] "A" BSG,GW
+ SG_ CellTemperatureMax : 24|8@1+ (1,-40) [-40|215] "degC" BSG,GW
+
+BO_ 2015 DIAG_FunctionalRequest: 8 Tester
+ SG_ Payload : 0|64@1+ (1,0) [0|1.84467e+19] "" EMS,TCU
+
+BO_ 2016 DIAG_EMS_Request: 8 Tester
+ SG_ Payload : 0|64@1+ (1,0) [0|1.84467e+19] "" EMS
+
+BO_ 2024 DIAG_EMS_Response: 8 EMS
+ SG_ Payload : 0|64@1+ (1,0) [0|1.84467e+19] "" Tester
+
+BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
+ SG_ CalibrationVariant : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+CM_ "Fictional powertrain bus of a 48 V mild hybrid. Classical CAN, 500 kbit/s.";
+CM_ BO_ 160 "Wheel speeds, E2E protected";
+CM_ BO_ 184 "48 V belt starter generator";
+CM_ BO_ 768 "Sent on key position change, at most every 50 ms";
+CM_ BO_ 944 "Cyclic every 100 ms, plus on driver input with at least 20 ms between sends";
+CM_ BO_ 960 "50 ms while the parking brake moves, 500 ms otherwise";
+CM_ BO_ 1281 "AUTOSAR CAN NM PDU";
+CM_ BO_ 1282 "AUTOSAR CAN NM PDU";
+CM_ BO_ 1283 "AUTOSAR CAN NM PDU";
+CM_ BO_ 1284 "AUTOSAR CAN NM PDU";
+CM_ BO_ 1285 "AUTOSAR CAN NM PDU";
+CM_ BO_ 1296 "AUTOSAR CAN NM PDU";
+CM_ BO_ 2432631072 "48 V battery, supplier 29-bit IDs";
+CM_ BO_ 2015 "OBD/UDS functional request, event-driven";
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "DBName" STRING ;
+BA_DEF_ "Baudrate" INT 10000 1000000;
+BA_DEF_ "BaudRateCANFD" INT 500000 8000000;
+BA_DEF_ BU_ "NodeLayerModules" STRING ;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgCycleTimeFast" INT 0 65535;
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","Spontaneous","CyclicIfActive","SpontaneousWithDelay","CyclicAndSpontaneous","CyclicAndSpontaneousWithDelay","NoMsgSendType";
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_ "CANFD_BRS" ENUM "0","1";
+BA_DEF_ SG_ "GenSigStartValue" INT 0 2147483647;
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "DBName" "";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "BaudRateCANFD" 2000000;
+BA_DEF_DEF_ "NodeLayerModules" "";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_ "GenMsgDelayTime" 0;
+BA_DEF_DEF_ "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "CANFD_BRS" "1";
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_ "BusType" "CAN";
+BA_ "DBName" "PT_CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 160 10;
+BA_ "GenMsgCycleTime" BO_ 164 10;
+BA_ "GenMsgCycleTime" BO_ 168 10;
+BA_ "GenMsgCycleTime" BO_ 176 10;
+BA_ "GenMsgCycleTime" BO_ 180 10;
+BA_ "GenMsgCycleTime" BO_ 184 10;
+BA_ "GenMsgCycleTime" BO_ 192 10;
+BA_ "GenMsgCycleTime" BO_ 196 10;
+BA_ "GenMsgCycleTime" BO_ 208 10;
+BA_ "GenMsgCycleTime" BO_ 212 10;
+BA_ "GenMsgCycleTime" BO_ 224 20;
+BA_ "GenMsgCycleTime" BO_ 416 20;
+BA_ "GenMsgCycleTime" BO_ 432 20;
+BA_ "GenMsgCycleTime" BO_ 448 20;
+BA_ "GenMsgCycleTime" BO_ 464 20;
+BA_ "GenMsgCycleTime" BO_ 672 100;
+BA_ "GenMsgCycleTime" BO_ 688 100;
+BA_ "GenMsgCycleTime" BO_ 704 100;
+BA_ "GenMsgSendType" BO_ 768 1;
+BA_ "GenMsgDelayTime" BO_ 768 50;
+BA_ "GenMsgCycleTime" BO_ 784 100;
+BA_ "GenMsgCycleTime" BO_ 800 1000;
+BA_ "GenMsgCycleTime" BO_ 816 500;
+BA_ "GenMsgCycleTime" BO_ 944 100;
+BA_ "GenMsgSendType" BO_ 944 5;
+BA_ "GenMsgDelayTime" BO_ 944 20;
+BA_ "GenMsgCycleTime" BO_ 960 500;
+BA_ "GenMsgSendType" BO_ 960 2;
+BA_ "GenMsgCycleTimeFast" BO_ 960 50;
+BA_ "GenMsgCycleTime" BO_ 1281 500;
+BA_ "GenMsgCycleTime" BO_ 1282 500;
+BA_ "GenMsgCycleTime" BO_ 1283 500;
+BA_ "GenMsgCycleTime" BO_ 1284 500;
+BA_ "GenMsgCycleTime" BO_ 1285 500;
+BA_ "GenMsgCycleTime" BO_ 1296 500;
+BA_ "GenMsgCycleTime" BO_ 2432631072 100;
+BA_ "VFrameFormat" BO_ 2432631072 1;
+BA_ "GenMsgCycleTime" BO_ 2432631328 100;
+BA_ "VFrameFormat" BO_ 2432631328 1;
+BA_ "GenMsgSendType" BO_ 2015 6;
+BA_ "GenMsgSendType" BO_ 2016 6;
+BA_ "GenMsgSendType" BO_ 2024 6;
+VAL_ 164 DirectionFL 0 "Unknown" 1 "Forward" 2 "Reverse" 3 "Invalid" ;
+VAL_ 208 SelectorPosition 0 "P" 1 "R" 2 "N" 3 "D" 4 "S" 7 "Invalid" ;
+VAL_ 416 EngineState 0 "Off" 1 "Cranking" 2 "Running" 3 "Stalled" ;
+VAL_ 768 KeyPosition 0 "Off" 1 "Accessory" 2 "Ignition" 3 "Start" ;

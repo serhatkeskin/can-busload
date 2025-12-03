@@ -1,0 +1,1624 @@
+VERSION ""
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	BO_TX_BU_
+
+BS_:
+
+BU_: ADAS FRR FCAM SRRFL SRRFR SRRRL SRRRR ESC EPS GW Tester
+
+
+BO_ 128 ADAS_LatCtrlRequest: 16 ADAS
+ SG_ SteeringTorqueRequest : 0|12@1- (0.01,0) [-20.48|20.47] "Nm" EPS,GW
+ SG_ RequestActive : 12|1@1+ (1,0) [0|1] "" EPS,GW
+ SG_ CurvatureRequest : 16|16@1- (1e-05,0) [-0.32768|0.32767] "1/m" EPS,GW
+ SG_ AliveCounter : 112|4@1+ (1,0) [0|15] "" EPS,GW
+ SG_ Crc : 120|8@1+ (1,0) [0|255] "" EPS,GW
+
+BO_ 132 ADAS_LongCtrlRequest: 16 ADAS
+ SG_ AccelRequest : 0|12@1+ (0.005,-10) [-10|10.475] "m/s2" ESC,GW
+ SG_ RequestActive : 12|1@1+ (1,0) [0|1] "" ESC,GW
+ SG_ StopRequest : 13|1@1+ (1,0) [0|1] "" ESC,GW
+ SG_ AliveCounter : 112|4@1+ (1,0) [0|15] "" ESC,GW
+ SG_ Crc : 120|8@1+ (1,0) [0|255] "" ESC,GW
+
+BO_ 160 ESC_WheelSpeeds: 8 ESC
+ SG_ WheelSpeedFL : 0|12@1+ (0.0625,0) [0|255.938] "km/h" ADAS,GW
+ SG_ WheelSpeedFR : 12|12@1+ (0.0625,0) [0|255.938] "km/h" ADAS,GW
+ SG_ WheelSpeedRL : 24|12@1+ (0.0625,0) [0|255.938] "km/h" ADAS,GW
+ SG_ WheelSpeedRR : 36|12@1+ (0.0625,0) [0|255.938] "km/h" ADAS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" ADAS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" ADAS,GW
+
+BO_ 168 ESC_YawRate: 8 ESC
+ SG_ YawRate : 0|16@1- (0.01,0) [-327.68|327.67] "deg/s" ADAS,GW
+ SG_ LateralAccel : 16|16@1- (0.001,0) [-32.768|32.767] "g" ADAS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" ADAS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" ADAS,GW
+
+BO_ 180 EPS_SteeringAngle: 8 EPS
+ SG_ SteeringAngle : 0|16@1- (0.1,0) [-3276.8|3276.7] "deg" ADAS,GW
+ SG_ SteeringSpeed : 16|12@1+ (1,0) [0|4095] "deg/s" ADAS,GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" ADAS,GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" ADAS,GW
+
+BO_ 272 FRR_Header: 16 FRR
+ SG_ ScanIndex : 0|16@1+ (1,0) [0|65535] "" ADAS
+ SG_ ObjectCount : 16|7@1+ (1,0) [0|127] "" ADAS
+ SG_ Blindness : 23|1@1+ (1,0) [0|1] "" ADAS
+ SG_ Misalignment : 24|8@1+ (0.1,-12.8) [-12.8|12.7] "deg" ADAS
+ SG_ AliveCounter : 112|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 120|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 273 FRR_Objects01: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 274 FRR_Objects02: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 275 FRR_Objects03: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 276 FRR_Objects04: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 277 FRR_Objects05: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 278 FRR_Objects06: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 279 FRR_Objects07: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 280 FRR_Objects08: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 281 FRR_Objects09: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 282 FRR_Objects10: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 283 FRR_Objects11: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 284 FRR_Objects12: 64 FRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 304 FCAM_LaneInfo: 32 FCAM
+ SG_ LeftC0 : 0|12@1- (0.01,0) [-20.48|20.47] "m" ADAS
+ SG_ LeftC1 : 12|12@1- (0.001,0) [-2.048|2.047] "rad" ADAS
+ SG_ LeftC2 : 24|16@1- (1e-05,0) [-0.32768|0.32767] "1/m" ADAS
+ SG_ LeftQuality : 40|3@1+ (1,0) [0|7] "" ADAS
+ SG_ RightC0 : 64|12@1- (0.01,0) [-20.48|20.47] "m" ADAS
+ SG_ RightC1 : 76|12@1- (0.001,0) [-2.048|2.047] "rad" ADAS
+ SG_ RightC2 : 88|16@1- (1e-05,0) [-0.32768|0.32767] "1/m" ADAS
+ SG_ RightQuality : 104|3@1+ (1,0) [0|7] "" ADAS
+ SG_ AliveCounter : 240|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 248|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 305 FCAM_Objects01: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 306 FCAM_Objects02: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 307 FCAM_Objects03: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 308 FCAM_Objects04: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 309 FCAM_Objects05: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 310 FCAM_Objects06: 64 FCAM
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 320 FCAM_TrafficSigns: 18 FCAM
+ SG_ SpeedLimit : 0|8@1+ (1,0) [0|255] "km/h" ADAS,GW
+ SG_ SignType : 8|6@1+ (1,0) [0|63] "" ADAS,GW
+ SG_ NoPassing : 14|1@1+ (1,0) [0|1] "" ADAS,GW
+ SG_ Confidence : 15|7@1+ (1,0) [0|127] "%" ADAS,GW
+ SG_ AliveCounter : 128|4@1+ (1,0) [0|15] "" ADAS,GW
+ SG_ Crc : 136|8@1+ (1,0) [0|255] "" ADAS,GW
+
+BO_ 336 SRRFL_Objects1: 64 SRRFL
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 337 SRRFL_Objects2: 64 SRRFL
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 338 SRRFR_Objects1: 64 SRRFR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 339 SRRFR_Objects2: 64 SRRFR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 340 SRRRL_Objects1: 64 SRRRL
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 341 SRRRL_Objects2: 64 SRRRL
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 342 SRRRR_Objects1: 64 SRRRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 343 SRRRR_Objects2: 64 SRRRR
+ SG_ Obj01_Id : 0|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj01_DistLong : 8|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj01_DistLat : 21|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj01_VelLong : 32|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj01_VelLat : 44|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj01_Class : 54|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj01_ExistProbability : 57|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj02_Id : 64|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj02_DistLong : 72|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj02_DistLat : 85|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj02_VelLong : 96|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj02_VelLat : 108|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj02_Class : 118|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj02_ExistProbability : 121|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj03_Id : 128|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj03_DistLong : 136|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj03_DistLat : 149|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj03_VelLong : 160|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj03_VelLat : 172|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj03_Class : 182|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj03_ExistProbability : 185|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj04_Id : 192|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj04_DistLong : 200|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj04_DistLat : 213|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj04_VelLong : 224|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj04_VelLat : 236|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj04_Class : 246|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj04_ExistProbability : 249|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj05_Id : 256|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj05_DistLong : 264|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj05_DistLat : 277|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj05_VelLong : 288|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj05_VelLat : 300|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj05_Class : 310|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj05_ExistProbability : 313|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj06_Id : 320|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj06_DistLong : 328|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj06_DistLat : 341|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj06_VelLong : 352|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj06_VelLat : 364|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj06_Class : 374|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj06_ExistProbability : 377|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ Obj07_Id : 384|8@1+ (1,0) [0|255] "" ADAS
+ SG_ Obj07_DistLong : 392|13@1+ (0.05,0) [0|409.55] "m" ADAS
+ SG_ Obj07_DistLat : 405|11@1- (0.05,0) [-51.2|51.15] "m" ADAS
+ SG_ Obj07_VelLong : 416|12@1- (0.05,0) [-102.4|102.35] "m/s" ADAS
+ SG_ Obj07_VelLat : 428|10@1- (0.05,0) [-25.6|25.55] "m/s" ADAS
+ SG_ Obj07_Class : 438|3@1+ (1,0) [0|7] "" ADAS
+ SG_ Obj07_ExistProbability : 441|7@1+ (1,0) [0|127] "%" ADAS
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" ADAS
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" ADAS
+
+BO_ 480 ADAS_Status: 8 ADAS
+ SG_ AccState : 0|3@1+ (1,0) [0|7] "" GW
+ SG_ LkaState : 3|3@1+ (1,0) [0|7] "" GW
+ SG_ AebState : 6|3@1+ (1,0) [0|7] "" GW
+ SG_ DriverWarning : 9|4@1+ (1,0) [0|15] "" GW
+ SG_ AliveCounter : 48|4@1+ (1,0) [0|15] "" GW
+ SG_ Crc : 56|8@1+ (1,0) [0|255] "" GW
+
+BO_ 512 ADAS_HmiStatus: 12 ADAS
+ SG_ SetSpeed : 0|8@1+ (1,0) [0|255] "km/h" GW
+ SG_ TimeGap : 8|3@1+ (1,0) [0|7] "" GW
+ SG_ LaneAssistIcon : 11|3@1+ (1,0) [0|7] "" GW
+ SG_ TakeOverRequest : 14|1@1+ (1,0) [0|1] "" GW
+
+BO_ 2633959952 ADAS_MapData: 64 ADAS
+ SG_ SegmentId : 0|32@1+ (1,0) [0|4.29497e+09] "" GW
+ SG_ Curvature : 32|16@1- (1e-05,0) [-0.32768|0.32767] "1/m" GW
+ SG_ Slope : 48|12@1- (0.01,0) [-20.48|20.47] "%" GW
+ SG_ SpeedLimitAhead : 60|8@1+ (1,0) [0|255] "km/h" GW
+ SG_ DistanceToLimit : 68|14@1+ (1,0) [0|16383] "m" GW
+ SG_ AliveCounter : 496|4@1+ (1,0) [0|15] "" GW
+ SG_ Crc : 504|8@1+ (1,0) [0|255] "" GW
+
+BO_ 2564502513 DIAG_FunctionalRequest: 64 Tester
+ SG_ Payload : 0|64@1+ (1,0) [0|1.84467e+19] "" ADAS,FRR,FCAM
+
+BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
+ SG_ CalibrationVariant : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+CM_ "Fictional ADAS sensor bus. CAN FD, 500 kbit/s nominal, 2 Mbit/s data phase.";
+CM_ BO_ 128 "Lane keeping torque request";
+CM_ BO_ 160 "Classical CAN frame from a legacy ECU";
+CM_ BO_ 304 "30 frames/s camera";
+CM_ BO_ 320 "18 data bytes; sent with DLC 11 (20 bytes)";
+CM_ BO_ 512 "FD frame without bit rate switch, read by a gateway with a slower transceiver";
+CM_ BO_ 2564502513 "UDS over CAN FD, 29-bit normal fixed addressing";
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "DBName" STRING ;
+BA_DEF_ "Baudrate" INT 10000 1000000;
+BA_DEF_ "BaudRateCANFD" INT 500000 8000000;
+BA_DEF_ BU_ "NodeLayerModules" STRING ;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgCycleTimeFast" INT 0 65535;
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","Spontaneous","CyclicIfActive","SpontaneousWithDelay","CyclicAndSpontaneous","CyclicAndSpontaneousWithDelay","NoMsgSendType";
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_ "CANFD_BRS" ENUM "0","1";
+BA_DEF_ SG_ "GenSigStartValue" INT 0 2147483647;
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "DBName" "";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "BaudRateCANFD" 2000000;
+BA_DEF_DEF_ "NodeLayerModules" "";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_ "GenMsgDelayTime" 0;
+BA_DEF_DEF_ "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "CANFD_BRS" "1";
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_ "BusType" "CAN FD";
+BA_ "DBName" "ADAS_CANFD";
+BA_ "Baudrate" 500000;
+BA_ "BaudRateCANFD" 2000000;
+BA_ "GenMsgCycleTime" BO_ 128 10;
+BA_ "VFrameFormat" BO_ 128 14;
+BA_ "GenMsgCycleTime" BO_ 132 10;
+BA_ "VFrameFormat" BO_ 132 14;
+BA_ "GenMsgCycleTime" BO_ 160 10;
+BA_ "GenMsgCycleTime" BO_ 168 10;
+BA_ "GenMsgCycleTime" BO_ 180 10;
+BA_ "GenMsgCycleTime" BO_ 272 50;
+BA_ "VFrameFormat" BO_ 272 14;
+BA_ "GenMsgCycleTime" BO_ 273 50;
+BA_ "VFrameFormat" BO_ 273 14;
+BA_ "GenMsgCycleTime" BO_ 274 50;
+BA_ "VFrameFormat" BO_ 274 14;
+BA_ "GenMsgCycleTime" BO_ 275 50;
+BA_ "VFrameFormat" BO_ 275 14;
+BA_ "GenMsgCycleTime" BO_ 276 50;
+BA_ "VFrameFormat" BO_ 276 14;
+BA_ "GenMsgCycleTime" BO_ 277 50;
+BA_ "VFrameFormat" BO_ 277 14;
+BA_ "GenMsgCycleTime" BO_ 278 50;
+BA_ "VFrameFormat" BO_ 278 14;
+BA_ "GenMsgCycleTime" BO_ 279 50;
+BA_ "VFrameFormat" BO_ 279 14;
+BA_ "GenMsgCycleTime" BO_ 280 50;
+BA_ "VFrameFormat" BO_ 280 14;
+BA_ "GenMsgCycleTime" BO_ 281 50;
+BA_ "VFrameFormat" BO_ 281 14;
+BA_ "GenMsgCycleTime" BO_ 282 50;
+BA_ "VFrameFormat" BO_ 282 14;
+BA_ "GenMsgCycleTime" BO_ 283 50;
+BA_ "VFrameFormat" BO_ 283 14;
+BA_ "GenMsgCycleTime" BO_ 284 50;
+BA_ "VFrameFormat" BO_ 284 14;
+BA_ "GenMsgCycleTime" BO_ 304 33;
+BA_ "VFrameFormat" BO_ 304 14;
+BA_ "GenMsgCycleTime" BO_ 305 33;
+BA_ "VFrameFormat" BO_ 305 14;
+BA_ "GenMsgCycleTime" BO_ 306 33;
+BA_ "VFrameFormat" BO_ 306 14;
+BA_ "GenMsgCycleTime" BO_ 307 33;
+BA_ "VFrameFormat" BO_ 307 14;
+BA_ "GenMsgCycleTime" BO_ 308 33;
+BA_ "VFrameFormat" BO_ 308 14;
+BA_ "GenMsgCycleTime" BO_ 309 33;
+BA_ "VFrameFormat" BO_ 309 14;
+BA_ "GenMsgCycleTime" BO_ 310 33;
+BA_ "VFrameFormat" BO_ 310 14;
+BA_ "GenMsgCycleTime" BO_ 320 100;
+BA_ "VFrameFormat" BO_ 320 14;
+BA_ "GenMsgCycleTime" BO_ 336 50;
+BA_ "VFrameFormat" BO_ 336 14;
+BA_ "GenMsgCycleTime" BO_ 337 50;
+BA_ "VFrameFormat" BO_ 337 14;
+BA_ "GenMsgCycleTime" BO_ 338 50;
+BA_ "VFrameFormat" BO_ 338 14;
+BA_ "GenMsgCycleTime" BO_ 339 50;
+BA_ "VFrameFormat" BO_ 339 14;
+BA_ "GenMsgCycleTime" BO_ 340 50;
+BA_ "VFrameFormat" BO_ 340 14;
+BA_ "GenMsgCycleTime" BO_ 341 50;
+BA_ "VFrameFormat" BO_ 341 14;
+BA_ "GenMsgCycleTime" BO_ 342 50;
+BA_ "VFrameFormat" BO_ 342 14;
+BA_ "GenMsgCycleTime" BO_ 343 50;
+BA_ "VFrameFormat" BO_ 343 14;
+BA_ "GenMsgCycleTime" BO_ 480 100;
+BA_ "VFrameFormat" BO_ 480 14;
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "VFrameFormat" BO_ 512 14;
+BA_ "CANFD_BRS" BO_ 512 0;
+BA_ "GenMsgCycleTime" BO_ 2633959952 100;
+BA_ "VFrameFormat" BO_ 2633959952 15;
+BA_ "GenMsgSendType" BO_ 2564502513 6;
+BA_ "VFrameFormat" BO_ 2564502513 15;
+VAL_ 273 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 274 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 275 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 276 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 277 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 278 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 279 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 280 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 281 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 282 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 283 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 284 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 305 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 306 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 307 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 308 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 309 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 310 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 336 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 337 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 338 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 339 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 340 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 341 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 342 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
+VAL_ 343 Obj01_Class 0 "Unknown" 1 "Car" 2 "Truck" 3 "Motorcycle" 4 "Bicycle" 5 "Pedestrian" ;
