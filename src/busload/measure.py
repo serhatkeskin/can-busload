@@ -5,6 +5,7 @@ measured load uses the exact length of each frame rather than a bound. On ``vcan
 there is no physical layer: frames arrive without transmission time, and the measured
 load is the time those frames would occupy on a real bus at the given bit rates.
 """
+
 from __future__ import annotations
 
 import math
@@ -17,7 +18,7 @@ import can
 from .analysis import LoadReport, MessageLoad, analyze
 from .bitstream import exact_bits
 from .dbc import Message
-from .frame import FrameBits, FrameSpec, Stuffing, frame_bits
+from .frame import FD_LENGTHS, FrameBits, FrameSpec, Stuffing, frame_bits
 from .timing import BusTiming
 
 
@@ -66,8 +67,59 @@ class Observed:
         )
 
 
+CAN_ERR_FLAG = 0x2000_0000
+
+
+def parse_candump(line: str) -> Observed | None:
+    """One ``candump -L`` line; ``None`` for blank lines.
+
+    Handles what python-can's reader does not: the ``_<dlc>`` suffix of a Classical CAN
+    frame with DLC 9..15 and the requested length of a remote frame (``123#R5``).
+    """
+    tokens = line.split()
+    if not tokens:
+        return None
+    try:
+        return _candump(tokens)
+    except (ValueError, IndexError) as error:
+        raise ValueError(f"not a candump -L line: {line.strip()!r} ({error})") from None
+
+
+def _candump(tokens: list[str]) -> Observed:
+    if len(tokens) < 3 or not (tokens[0].startswith("(") and tokens[0].endswith(")")):
+        raise ValueError("expected '(timestamp) interface frame'")
+    timestamp = float(tokens[0][1:-1])
+    ident, sep, rest = tokens[2].partition("#")
+    if not sep or not 1 <= len(ident) <= 8:
+        raise ValueError("frame must look like ID#DATA")
+    raw_id = int(ident, 16)
+    extended = len(ident) > 3
+    can_id = raw_id & (0x1FFF_FFFF if extended else 0x7FF)
+    if extended and raw_id & CAN_ERR_FLAG:
+        return Observed(timestamp, can_id, extended, error=True)
+    if rest.startswith("#"):
+        flags = int(rest[1], 16)
+        data = bytes.fromhex(rest[2:])
+        if len(data) not in FD_LENGTHS:
+            raise ValueError(f"{len(data)} bytes is not a CAN FD length")
+        return Observed(timestamp, can_id, extended, True, bool(flags & 1), bool(flags & 2), data)
+    if rest[:1] in ("R", "r"):
+        return Observed(timestamp, can_id, extended, remote=True, dlc=int(rest[1:2] or "0", 16))
+    hex_payload, _, dlc = rest.partition("_")
+    payload = bytes.fromhex(hex_payload)
+    if len(payload) > 8:
+        raise ValueError("Classical CAN carries at most 8 bytes")
+    if dlc and (len(payload) != 8 or int(dlc, 16) < 9):
+        raise ValueError(f"DLC suffix _{dlc} needs 8 data bytes and a DLC of 9..15")
+    return Observed(timestamp, can_id, extended, data=payload, dlc=int(dlc, 16) if dlc else None)
+
+
 def read_log(path: str | Path) -> list[Observed]:
-    """Frames from any log python-can reads: candump -L (.log), .asc, .blf, .trc, ..."""
+    """Frames from a capture: candump -L (.log) here, .asc/.blf/.trc/... through python-can."""
+    path = Path(path)
+    if path.suffix == ".log":
+        with path.open() as lines:
+            return [frame for line in lines if (frame := parse_candump(line)) is not None]
     return [Observed.from_message(m) for m in can.LogReader(str(path))]
 
 
@@ -165,9 +217,7 @@ def measure(frames: Iterable[Observed], timing: BusTiming, window_ms: float = 10
         stats.min_bits = min(stats.min_bits, bits.total)
         stats.max_bits = max(stats.max_bits, bits.total)
     full = [100.0 * w / width for w in windows[:-1]] or [100.0 * windows[0] / max(stop - start, width)]
-    return Measurement(
-        timing, width, start, stop, busy, full, ids, len(data_frames), len(ordered) - len(data_frames)
-    )
+    return Measurement(timing, width, start, stop, busy, full, ids, len(data_frames), len(ordered) - len(data_frames))
 
 
 @dataclass(frozen=True)

@@ -3,6 +3,7 @@
 The CRC-17/21 of CAN FD frames is not computed: the FD CRC field uses fixed stuff bits,
 so its value cannot change the frame length.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass

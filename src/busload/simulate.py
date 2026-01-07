@@ -10,6 +10,7 @@ The analytical load is an average. The simulation adds what an average hides: th
 load inside short windows, which depends on release offsets, and what happens to low
 priority traffic once the bus saturates.
 """
+
 from __future__ import annotations
 
 import heapq
@@ -61,8 +62,7 @@ def frame_durations(message: Message, model: Payload, rng: random.Random, timing
     if model is Payload.BOUND:
         return [frame_bits(message.spec, Stuffing.WORST).seconds(timing)]
     return [
-        exact_bits(message.spec, data, esi=esi).seconds(timing)
-        for data, esi in payloads(message, model, rng, timing)
+        exact_bits(message.spec, data, esi=esi).seconds(timing) for data, esi in payloads(message, model, rng, timing)
     ]
 
 

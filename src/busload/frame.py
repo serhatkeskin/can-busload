@@ -26,6 +26,7 @@ Three stuffing models are offered:
                 is attained by a real payload; for Classical CAN the 15 CRC bits are
                 treated as free, so it stays an upper bound.
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -142,9 +143,7 @@ def _field(value: int, width: int) -> list[int | None]:
     return [(value >> shift) & 1 for shift in range(width - 1, -1, -1)]
 
 
-def header(
-    spec: FrameSpec, esi: int | None = None, dlc: int | None = None, remote: bool = False
-) -> list[int | None]:
+def header(spec: FrameSpec, esi: int | None = None, dlc: int | None = None, remote: bool = False) -> list[int | None]:
     """SOF up to and including the DLC field, in transmission order."""
     code = spec.dlc if dlc is None else dlc
     bits: list[int | None] = [0]  # SOF
@@ -200,9 +199,7 @@ def _formula_stuff(region: StuffRegion) -> tuple[int, int]:
     return nominal, total - nominal
 
 
-def max_stuffing(
-    region: StuffRegion, nominal_weight: int = 1, data_weight: int = 1
-) -> tuple[int, int, list[int]]:
+def max_stuffing(region: StuffRegion, nominal_weight: int = 1, data_weight: int = 1) -> tuple[int, int, list[int]]:
     """Payload-maximised stuff bits for a partly fixed bit sequence.
 
     Maximises ``nominal_weight * nominal_stuff + data_weight * data_stuff``; with weights
@@ -247,9 +244,7 @@ def max_stuffing(
     return nominal, data, assignment
 
 
-def frame_bits(
-    spec: FrameSpec, stuffing: Stuffing = Stuffing.WORST, timing: BusTiming | None = None
-) -> FrameBits:
+def frame_bits(spec: FrameSpec, stuffing: Stuffing = Stuffing.WORST, timing: BusTiming | None = None) -> FrameBits:
     """Bits a data frame occupies on the bus under the chosen stuffing model.
 
     ``timing`` is only used by ``WORST_ID`` on FD frames with BRS, to maximise the

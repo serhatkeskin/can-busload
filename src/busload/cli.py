@@ -1,4 +1,5 @@
 """busload: CAN / CAN FD bus load from a DBC, by analysis, simulation and live traffic."""
+
 from __future__ import annotations
 
 import argparse
@@ -38,12 +39,25 @@ def _common(parser: argparse.ArgumentParser, bitrate: bool = True) -> None:
         parser.add_argument(
             "-d", "--data-bitrate", help="CAN FD data-phase bit rate, e.g. 2M (default: DBC BaudRateCANFD)"
         )
-    parser.add_argument("--stuffing", choices=[s.value for s in Stuffing], default=Stuffing.WORST.value,
-                        help="worst-case model: worst (ID-agnostic, default), worst-id (per ID and DLC), none")
-    parser.add_argument("--warn", type=float, default=analysis.DEFAULT_WARN_PCT, metavar="PCT",
-                        help="warning threshold in %% of bus capacity (default 70)")
-    parser.add_argument("--period", action="append", metavar="MSG=MS",
-                        help="override or set a period, by name or 0x-prefixed ID (repeatable)")
+    parser.add_argument(
+        "--stuffing",
+        choices=[s.value for s in Stuffing],
+        default=Stuffing.WORST.value,
+        help="worst-case model: worst (ID-agnostic, default), worst-id (per ID and DLC), none",
+    )
+    parser.add_argument(
+        "--warn",
+        type=float,
+        default=analysis.DEFAULT_WARN_PCT,
+        metavar="PCT",
+        help="warning threshold in %% of bus capacity (default 70)",
+    )
+    parser.add_argument(
+        "--period",
+        action="append",
+        metavar="MSG=MS",
+        help="override or set a period, by name or 0x-prefixed ID (repeatable)",
+    )
 
 
 def _fail(reports: Sequence[analysis.LoadReport], level: str) -> int:
@@ -156,8 +170,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("sweep", help="load across bit rates")
     _common(p, bitrate=False)
-    p.add_argument("--bitrates", default=",".join(format_bitrate(r) for r in STANDARD_NOMINAL_RATES),
-                   help="nominal bit rates (default 125k,250k,500k,1M)")
+    p.add_argument(
+        "--bitrates",
+        default=",".join(format_bitrate(r) for r in STANDARD_NOMINAL_RATES),
+        help="nominal bit rates (default 125k,250k,500k,1M)",
+    )
     p.add_argument("--data-bitrates", help="CAN FD data bit rates, e.g. 2M,5M (default: DBC BaudRateCANFD)")
     p.add_argument("--plot", type=Path, help="write a bar chart (PNG/SVG)")
     p.add_argument("--json", action="store_true")

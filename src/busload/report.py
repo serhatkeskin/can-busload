@@ -1,4 +1,5 @@
 """Plain-text and JSON rendering of reports."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -43,10 +44,20 @@ def load_report(network: Network, report: LoadReport, by_sender: bool = False) -
     rows = []
     for row in report.rows:
         m = row.message
-        rows.append([
-            m.id_label, m.name, m.sender, m.spec.label, m.spec.length, _ms(m.period_ms),
-            row.best.total, row.worst.total, f"{row.worst_s * 1e6:.1f}", f"{row.worst_pct:.2f}",
-        ])
+        rows.append(
+            [
+                m.id_label,
+                m.name,
+                m.sender,
+                m.spec.label,
+                m.spec.length,
+                _ms(m.period_ms),
+                row.best.total,
+                row.worst.total,
+                f"{row.worst_s * 1e6:.1f}",
+                f"{row.worst_pct:.2f}",
+            ]
+        )
     out += table(
         ["ID", "Message", "Sender", "Type", "Bytes", "Period", "Min bits", "Max bits", "Max us", "Load %"],
         rows,
@@ -59,11 +70,14 @@ def load_report(network: Network, report: LoadReport, by_sender: bool = False) -
         f"(warning at {report.warn_pct:g} %, headroom {report.headroom_pct:+.2f} %)",
     ]
     if by_sender:
-        out += ["", *table(
-            ["Sender", "Messages", "Load %"],
-            [[name, count, f"{load:.2f}"] for name, load, count in report.by_sender()],
-            "<>>",
-        )]
+        out += [
+            "",
+            *table(
+                ["Sender", "Messages", "Load %"],
+                [[name, count, f"{load:.2f}"] for name, load, count in report.by_sender()],
+                "<>>",
+            ),
+        ]
     out += notes(network)
     return "\n".join(out)
 
@@ -101,8 +115,15 @@ def simulation_report(result: SimResult, report: LoadReport, top: int = 5) -> st
     out += table(
         ["Message", "ID", "Period", "Offset", "Sent", "Lost", "Max latency us"],
         [
-            [s.message.name, s.message.id_label, _ms(s.message.period_ms), f"{s.offset_s * 1e3:g} ms",
-             s.sent, s.overwritten, f"{s.max_latency_s * 1e6:.0f}"]
+            [
+                s.message.name,
+                s.message.id_label,
+                _ms(s.message.period_ms),
+                f"{s.offset_s * 1e3:g} ms",
+                s.sent,
+                s.overwritten,
+                f"{s.max_latency_s * 1e6:.0f}",
+            ]
             for s in worst
         ],
         "<<>>>>>",
@@ -121,17 +142,19 @@ def comparison_report(comparison: Comparison, source: str) -> str:
     for row in comparison.rows:
         o = row.observed
         period = o.mean_period_s if o else None
-        rows.append([
-            row.message.name,
-            row.message.id_label,
-            _ms(row.message.period_ms),
-            "-" if period is None else f"{period * 1e3:.3f} ms",
-            "-" if o is None else f"{o.jitter_s * 1e3:.3f}",
-            0 if o is None else o.count,
-            "-" if o is None else f"{o.min_bits}..{o.max_bits}",
-            f"{row.analytic.best.total}..{row.id_bound.total}",
-            "ok" if row.within_bounds and o is not None else "FAIL",
-        ])
+        rows.append(
+            [
+                row.message.name,
+                row.message.id_label,
+                _ms(row.message.period_ms),
+                "-" if period is None else f"{period * 1e3:.3f} ms",
+                "-" if o is None else f"{o.jitter_s * 1e3:.3f}",
+                0 if o is None else o.count,
+                "-" if o is None else f"{o.min_bits}..{o.max_bits}",
+                f"{row.analytic.best.total}..{row.id_bound.total}",
+                "ok" if row.within_bounds and o is not None else "FAIL",
+            ]
+        )
     out += table(
         ["Message", "ID", "DBC period", "Observed", "Jitter ms", "Frames", "Bits seen", "Bits bound", ""],
         rows,

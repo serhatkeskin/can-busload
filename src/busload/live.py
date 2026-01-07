@@ -5,6 +5,7 @@ manager (CAN_BCM), the same mechanism a Linux ECU or test bench uses, and the
 recording socket sees them with kernel receive timestamps. ``interface="virtual"``
 runs in-process on any OS with python-can's thread-based cyclic tasks.
 """
+
 from __future__ import annotations
 
 import random

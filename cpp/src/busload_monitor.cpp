@@ -286,22 +286,28 @@ public:
         started_ = true;
         first_ = t;
         last_ = t;
-        windowStart_ = t;
+        window_ = 0;
     }
 
-    // Emit every window that ends at or before t (also used on idle buses).
+    // Emit every window that ends at or before t (also used on idle buses). Windows are
+    // indexed from the first timestamp, so rounding never accumulates.
     void advance(double t) {
-        while (started_ && t >= windowStart_ + o_.windowS) {
+        if (!started_) {
+            return;
+        }
+        const auto index = static_cast<unsigned long>(std::max(0.0, (t - first_) / o_.windowS));
+        while (window_ < index) {
             const double pct = 100.0 * windowBusy_ / o_.windowS;
-            std::printf("%.3f,%u,%.1f,%.2f\n", windowStart_ - first_, windowFrames_, windowBusy_ * 1e6, pct);
+            const double at = static_cast<double>(window_) * o_.windowS;
+            std::printf("%.3f,%u,%.1f,%.2f\n", at, windowFrames_, windowBusy_ * 1e6, pct);
             std::fflush(stdout);
             if (pct > peak_) {
                 peak_ = pct;
-                peakAt_ = windowStart_ - first_;
+                peakAt_ = at;
             }
             fullWindows_ += 1;
             overWarn_ += pct >= o_.warnPct ? 1 : 0;
-            windowStart_ += o_.windowS;
+            window_ += 1;
             windowBusy_ = 0;
             windowFrames_ = 0;
         }
@@ -323,9 +329,9 @@ public:
 private:
     const Options& o_;
     bool started_ = false;
-    double first_ = 0, last_ = 0, windowStart_ = 0, windowBusy_ = 0, busy_ = 0, peak_ = 0, peakAt_ = 0;
+    double first_ = 0, last_ = 0, windowBusy_ = 0, busy_ = 0, peak_ = 0, peakAt_ = 0;
     unsigned windowFrames_ = 0;
-    unsigned long frames_ = 0, errorFrames_ = 0, fullWindows_ = 0, overWarn_ = 0;
+    unsigned long window_ = 0, frames_ = 0, errorFrames_ = 0, fullWindows_ = 0, overWarn_ = 0;
 };
 
 int runLog(const Options& o) {

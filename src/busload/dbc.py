@@ -9,6 +9,7 @@ Period rules, in Vector attribute terms:
 * The shortest of these is the worst-case period. A message with none of them (diagnostic
   requests, NM wake-ups without a cycle) has no bounded rate and is reported, not counted.
 """
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -175,9 +176,7 @@ def load_dbc(path: str | Path, overrides: Mapping[str | int, float] | None = Non
             notes.append(f"{raw.name}: {note}")
         if period is not None and source != "GenMsgCycleTime":
             notes.append(f"{raw.name}: analysed at {period:g} ms from {source} (send type {raw.send_type})")
-        messages.append(
-            Message(raw.name, spec, period, source, tuple(raw.senders or ()), raw.send_type, raw.length)
-        )
+        messages.append(Message(raw.name, spec, period, source, tuple(raw.senders or ()), raw.send_type, raw.length))
     if overrides:
         messages, unknown = _resolve_overrides(messages, overrides)
         if unknown:

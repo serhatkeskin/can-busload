@@ -1,4 +1,5 @@
 """Bus bit rates: nominal (arbitration) phase and optional CAN FD data phase."""
+
 from __future__ import annotations
 
 import re

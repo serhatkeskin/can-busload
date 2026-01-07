@@ -1,4 +1,5 @@
 """Analytical bus load: sum of frame time / period over all bounded messages."""
+
 from __future__ import annotations
 
 from collections import defaultdict
