@@ -9,3 +9,6 @@ build/
 dist/
 out/
 .git/make-last/
+build-asan/
+.coverage
+coverage.xml

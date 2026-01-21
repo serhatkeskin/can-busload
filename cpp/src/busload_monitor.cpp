@@ -415,7 +415,7 @@ int openSocket(const std::string& name) {
 double now() {
     timeval tv{};
     gettimeofday(&tv, nullptr);
-    return static_cast<double>(tv.tv_sec) + tv.tv_usec / 1e6;
+    return static_cast<double>(tv.tv_sec) + static_cast<double>(tv.tv_usec) / 1e6;
 }
 
 int runLive(const Options& o) {
@@ -453,7 +453,7 @@ int runLive(const Options& o) {
             if (c->cmsg_level == SOL_SOCKET && c->cmsg_type == SO_TIMESTAMP) {
                 timeval tv{};
                 std::memcpy(&tv, CMSG_DATA(c), sizeof tv);
-                e.timestamp = static_cast<double>(tv.tv_sec) + tv.tv_usec / 1e6;
+                e.timestamp = static_cast<double>(tv.tv_sec) + static_cast<double>(tv.tv_usec) / 1e6;
             }
         }
         e.error = (raw.can_id & CAN_ERR_FLAG) != 0;

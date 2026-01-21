@@ -76,3 +76,31 @@ def test_errors_exit_with_2(capsys: pytest.CaptureFixture[str], tmp_path: Path) 
     assert "not a bit rate" in capsys.readouterr().err
     assert main(["analyze", str(tmp_path / "missing.dbc")]) == 2
     assert main(["analyze", FD, "-b", "1M", "-d", "500k"]) == 2
+
+
+def test_live_command_on_virtual_bus(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
+    log = tmp_path / "live.log"
+    code = main(["live", PT, "--duration", "1", "--channel", "cli-live", "--tolerance", "10", "--log", str(log)])
+    out = capsys.readouterr().out
+    assert code == 0, out
+    assert "virtual:cli-live" in out and "PASS" in out
+    assert log.read_text().count("\n") > 1000
+
+
+def test_readme_figures_script(tmp_path: Path) -> None:
+    pytest.importorskip("matplotlib")
+    import runpy
+    import sys
+
+    argv = sys.argv
+    sys.argv = ["figures.py", "--out", str(tmp_path)]
+    try:
+        runpy.run_path(str(EXAMPLES.parent / "scripts" / "figures.py"), run_name="__main__")
+    finally:
+        sys.argv = argv
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "stuffing.png",
+        "sweep_adas_fd.png",
+        "sweep_powertrain.png",
+        "windows_adas_fd.png",
+    ]
