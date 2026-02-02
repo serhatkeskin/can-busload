@@ -1,13 +1,14 @@
 """Generate a DBC's cyclic traffic on a python-can bus and record it from a second handle.
 
-With ``interface="socketcan"`` the periodic frames come from the kernel broadcast
-manager (CAN_BCM), the same mechanism a Linux ECU or test bench uses, and the
-recording socket sees them with kernel receive timestamps. ``interface="virtual"``
-runs in-process on any OS with python-can's thread-based cyclic tasks.
+A single monotonic clock drives both backends. Scheduling each release from the
+original epoch keeps late wakeups from shifting all subsequent releases. The
+receiving handle timestamps frames independently of the transmission schedule.
 """
 
 from __future__ import annotations
 
+import heapq
+import math
 import random
 import threading
 import time
@@ -44,6 +45,27 @@ def frame_for(message: Message, data: bytes, esi: int) -> can.Message:
     )
 
 
+def _transmit(tx: can.BusABC, frames: Sequence[tuple[int, can.Message]], duration_s: float) -> None:
+    """Schedule periodic frames in nanoseconds, coalescing missed releases per ID."""
+    start = time.monotonic_ns()
+    end = start + round(duration_s * 1e9)
+    queue = [(start, index) for index in range(len(frames))]
+    while queue:
+        due, index = heapq.heappop(queue)
+        now = time.monotonic_ns()
+        if now < due:
+            time.sleep((due - now) / 1e9)
+            now = time.monotonic_ns()
+        if now >= end:
+            break
+        period, frame = frames[index]
+        tx.send(frame)
+        # Keep the original phase even if a VM pauses for several periods.
+        next_due = due + (1 + (now - due) // period) * period
+        if next_due < end:
+            heapq.heappush(queue, (next_due, index))
+
+
 def run(
     messages: Sequence[Message],
     timing: BusTiming,
@@ -58,9 +80,21 @@ def run(
     """Send every bounded message at its period for ``duration_s`` and return what was received."""
     if not payload.concrete:
         raise ValueError("live traffic needs concrete payloads (random, zeros or adversarial)")
-    bounded = [m for m in messages if m.period_ms]
-    fd = any(m.spec.fd for m in bounded)
+    if not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("duration must be finite and positive")
     rng = random.Random(seed)
+    frames = []
+    for message in messages:
+        if message.period_ms is None:
+            continue
+        period_ns = round(message.period_ms * 1e6)
+        if period_ns < 1:
+            raise ValueError(f"{message.name}: period must be at least one nanosecond")
+        data, esi = payloads(message, payload, rng, timing)[0]
+        frames.append((period_ns, frame_for(message, data, esi)))
+    if not frames:
+        raise ValueError("no messages with a bounded period")
+    fd = any(frame.is_fd for _, frame in frames)
     received: list[can.Message] = []
     stop = threading.Event()
     with open_bus(interface, channel, fd) as rx, open_bus(interface, channel, fd) as tx:
@@ -73,16 +107,9 @@ def run(
 
         reader = threading.Thread(target=record, name="busload-recorder", daemon=True)
         reader.start()
-        tasks = []
         try:
-            for message in bounded:
-                data, esi = payloads(message, payload, rng, timing)[0]
-                assert message.period_ms is not None
-                tasks.append(tx.send_periodic(frame_for(message, data, esi), message.period_ms / 1000.0))
-            time.sleep(duration_s)
+            _transmit(tx, frames, duration_s)
         finally:
-            for task in tasks:
-                task.stop()
             time.sleep(0.1)
             stop.set()
             reader.join(timeout=2.0)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from unittest.mock import Mock
 
 import can
 import pytest
@@ -103,6 +104,33 @@ def test_live_virtual_bus(powertrain: Network, payload: Payload) -> None:
         # Classical CAN: the CRC is not chosen, so the frame can stay a few bits short of the bound.
         for row in comparison.rows:
             assert row.observed is not None and row.id_bound.total - row.observed.max_bits <= 4
+
+
+def test_transmit_keeps_phase_after_late_wakeups(monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = Mock()
+    now = 0
+    late_by = iter([2, 14, 0, 10])
+
+    def sleep(seconds: float) -> None:
+        nonlocal now
+        now += round(seconds * 1e9) + next(late_by) * 1_000_000
+
+    clock.sleep = sleep
+    clock.monotonic_ns = lambda: now
+    monkeypatch.setattr(live, "time", clock)
+    sent = []
+    tx = Mock()
+    tx.send.side_effect = lambda frame: sent.append(now // 1_000_000)
+    live._transmit(tx, [(10_000_000, can.Message())], 0.06)
+    # The 30 ms release is superseded, the 40 ms release retains its phase,
+    # and a wakeup at the end of the observation interval sends nothing.
+    assert sent == [0, 12, 34, 40]
+
+
+@pytest.mark.parametrize("duration", [0.0, -1.0, float("inf"), float("nan")])
+def test_invalid_live_duration(duration: float) -> None:
+    with pytest.raises(ValueError, match="duration"):
+        live.run([], PT, duration_s=duration)
 
 
 @pytest.mark.vcan
