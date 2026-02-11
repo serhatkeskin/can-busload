@@ -104,3 +104,17 @@ def test_readme_figures_script(tmp_path: Path) -> None:
         "sweep_powertrain.png",
         "windows_adas_fd.png",
     ]
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["sweep", FD, "--bitrates", "1M", "--data-bitrates", "500k"],
+        ["analyze", FD, "--period", "ADAS_MapData=inf"],
+        ["simulate", PT, "--jitter", "-1"],
+        ["simulate", PT, "--duration", "inf"],
+    ],
+)
+def test_invalid_timing_arguments(arguments: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(arguments) == 2
+    assert "busload:" in capsys.readouterr().err

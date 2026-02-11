@@ -87,6 +87,8 @@ def cmd_sweep(args: argparse.Namespace) -> int:
     elif network.has_fd and network.data_bitrate:
         data = [network.data_bitrate]
     results = analysis.sweep(network.messages, nominal, data, Stuffing(args.stuffing), args.warn)
+    if not results:
+        raise ValueError("no valid bit rate combinations: data rate must be at least the nominal rate")
     if args.json:
         print(json.dumps(report.report_json(network, results), indent=2))
     else:

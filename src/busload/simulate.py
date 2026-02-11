@@ -182,9 +182,11 @@ class SimResult:
 
 def simulate(messages: Sequence[Message], timing: BusTiming, config: SimConfig = SimConfig()) -> SimResult:
     bounded = [m for m in messages if m.period_ms]
-    if config.duration_s <= 0 or config.window_ms <= 0:
+    if not all(math.isfinite(v) and v > 0 for v in (config.duration_s, config.window_ms)):
         raise ValueError("duration and window must be positive")
     jitter = config.jitter_ms / 1000.0
+    if not math.isfinite(jitter) or jitter < 0:
+        raise ValueError("release jitter must be finite and nonnegative")
     if bounded and jitter >= min(m.period_ms or 0.0 for m in bounded) / 1000.0:
         raise ValueError("release jitter must stay below the shortest period")
     rng = random.Random(config.seed)
@@ -220,8 +222,9 @@ def simulate(messages: Sequence[Message], timing: BusTiming, config: SimConfig =
         heapq.heappush(releases, (offset + rng.uniform(0.0, jitter), 0, i))
     pending: dict[int, float] = {}
     now = 0.0
-    while now < end:
-        while releases and releases[0][0] <= now:
+    while True:
+        # Count releases during the last transmission, even when it crosses the horizon.
+        while releases and releases[0][0] <= now and releases[0][0] < end:
             released_at, k, i = heapq.heappop(releases)
             stats[i].released += 1
             if i in pending:
@@ -230,6 +233,8 @@ def simulate(messages: Sequence[Message], timing: BusTiming, config: SimConfig =
             nxt = offsets[i] + (k + 1) * periods[i] + rng.uniform(0.0, jitter)
             if nxt < end:
                 heapq.heappush(releases, (nxt, k + 1, i))
+        if now >= end:
+            break
         if not pending:
             if not releases:
                 break

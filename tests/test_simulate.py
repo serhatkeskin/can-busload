@@ -81,3 +81,12 @@ def test_spread_offsets_separate_equal_periods() -> None:
     offsets = spread_offsets([0.010] * 4, [0.0003] * 4, window_s=0.002)
     assert len(set(offsets)) == 4
     assert all(0 <= o < 0.010 for o in offsets)
+
+
+def test_releases_during_last_transmission_count_toward_backlog() -> None:
+    message = Message("Fast", FrameSpec(0x100), 0.1, "override")
+    # At 500k a 135-bit frame lasts 270 us. Releases at 100 and 200 us
+    # occupy the same mailbox before the 250 us observation ends.
+    result = simulate([message], PT, SimConfig(duration_s=0.00025, payload=Payload.BOUND))
+    assert result.load_pct == pytest.approx(100.0)
+    assert (result.stats[0].released, result.stats[0].sent, result.overwritten, result.backlog) == (3, 1, 1, 1)

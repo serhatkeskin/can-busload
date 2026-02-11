@@ -175,3 +175,10 @@ def test_candump_parser() -> None:
     ):
         with pytest.raises(ValueError, match="not a candump -L line"):
             parse_candump(bad)
+
+
+def test_invalid_measurement_parameters() -> None:
+    with pytest.raises(ValueError, match="window"):
+        measure([], PT, window_ms=0)
+    with pytest.raises(ValueError, match="tolerance"):
+        compare([], measure([Observed(0.0, 0x100)], PT), tolerance_pct=float("nan"))

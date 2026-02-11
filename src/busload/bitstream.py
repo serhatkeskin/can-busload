@@ -91,7 +91,8 @@ def encode(
     if spec.fd:
         stuffed, positions = stuff(bits, stuff_after_last=False)
     else:
-        bits += [(crc15(bits) >> shift) & 1 for shift in range(14, -1, -1)]
+        checksum = crc15(bits)
+        bits += [(checksum >> shift) & 1 for shift in range(14, -1, -1)]
         stuffed, positions = stuff(bits, stuff_after_last=True)
     if spec.brs:
         switch = len(head) - 5  # ESI is the first data-phase bit

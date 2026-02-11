@@ -190,6 +190,8 @@ class Measurement:
 
 
 def measure(frames: Iterable[Observed], timing: BusTiming, window_ms: float = 100.0) -> Measurement:
+    if not math.isfinite(window_ms) or window_ms <= 0:
+        raise ValueError("measurement window must be finite and positive")
     ordered = sorted((f for f in frames), key=lambda f: f.timestamp)
     data_frames = [f for f in ordered if not f.error]
     if not data_frames:
@@ -303,6 +305,8 @@ def compare(
     stuffing: Stuffing = Stuffing.WORST,
     tolerance_pct: float = 5.0,
 ) -> Comparison:
+    if not math.isfinite(tolerance_pct) or tolerance_pct < 0:
+        raise ValueError("tolerance must be finite and nonnegative")
     timing = measurement.timing
     report = analyze(messages, timing, stuffing)
     seen = dict(measurement.ids)
