@@ -1,0 +1,29 @@
+name: CAN bus load checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      UV_PYTHON: "3.12"
+      BUSLOAD_VCAN: vcan0
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Set up a virtual CAN FD interface
+        run: |
+          if ! modinfo vcan >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+          fi
+          scripts/vcan-up.sh "$BUSLOAD_VCAN"
+      - name: Check Python, C++ and SocketCAN
+        run: make check
