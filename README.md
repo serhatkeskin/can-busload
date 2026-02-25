@@ -76,18 +76,18 @@ uv run busload live examples/adas_fd.dbc --interface socketcan --channel vcan0 \
   --duration 3 --tolerance 2 --log adas.log
 ```
 
-Each ID repeats one seeded payload. A monotonic schedule preserves phase across late wakeups and coalesces missed releases. A second bus handle records receive timestamps. Virtual CAN has no wire time or physical arbitration. The measured percentage estimates the time captured traffic would occupy at the selected rates.
+Each ID repeats one seeded payload. A monotonic schedule preserves phase across late wakeups and replays up to four additional missed releases per ID within 50 ms. Longer pauses can drop releases. Check jitter as well as mean load. A second bus handle records receive timestamps. Virtual CAN has no wire time or physical arbitration. The measured percentage estimates the time captured traffic would occupy at the selected rates.
 
-One Linux vcan0 run produced the following results. Scheduling jitter varies by host.
+One 3-second Linux vcan0 run captured 3,517 frames. Scheduling jitter varies by host.
 
 | Quantity | ADAS at 500k/2M |
 | --- | ---: |
 | Analytical range | 30.78–37.16% |
 | Observed frame lengths at DBC periods | 31.70% |
-| Observed frame lengths at measured periods | 31.62% |
-| Relative deviation from prediction | −0.25% |
-| Total frame time divided by capture span | 31.73% |
-| Peak full 100 ms capture window | 33.90% |
+| Observed frame lengths at measured periods | 31.68% |
+| Relative deviation from prediction | −0.04% |
+| Total frame time divided by capture span | 31.79% |
+| Peak full 100 ms capture window | 34.19% |
 
 The comparison checks missing IDs, frame durations, aggregate rate deviation and the analytical range with tolerance. The capture-span estimate includes both endpoint frames. Use captures spanning several cycles of the slowest message. For existing captures, `measure` reads single-bus candump -L logs, ASC and BLF files.
 
@@ -99,7 +99,7 @@ make setup
 ./build/busload-monitor -b 500k -d 2M -i vcan0 -t 5  # Linux, while another process sends
 ```
 
-The monitor emits CSV windows and a summary. Use `--frames` to inspect nominal, data and dynamic stuff bit counts per frame. Use `-W` to set the window warning threshold.
+The monitor emits CSV windows and a summary. Live mode includes idle time across the entire observation interval. Log mode measures from the first frame to the last. Use `--frames` to inspect nominal, data and dynamic stuff bit counts per frame. Use `-W` to set the window warning threshold.
 
 ## Verification
 

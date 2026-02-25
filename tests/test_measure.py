@@ -122,9 +122,15 @@ def test_transmit_keeps_phase_after_late_wakeups(monkeypatch: pytest.MonkeyPatch
     tx = Mock()
     tx.send.side_effect = lambda frame: sent.append(now // 1_000_000)
     live._transmit(tx, [(10_000_000, can.Message())], 0.06)
-    # The 30 ms release is superseded, the 40 ms release retains its phase,
-    # and a wakeup at the end of the observation interval sends nothing.
-    assert sent == [0, 12, 34, 40]
+    # The 30 ms release arrives late. The 40 ms release retains its phase.
+    # A wakeup at the end of the observation interval sends nothing.
+    assert sent == [0, 12, 34, 34, 40]
+
+    now = 0
+    sent.clear()
+    late_by = iter([80, 0])
+    live._transmit(tx, [(10_000_000, can.Message())], 0.11)
+    assert sent == [0, 90, 90, 90, 90, 90, 100]
 
 
 @pytest.mark.parametrize("duration", [0.0, -1.0, float("inf"), float("nan")])

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import random
 import subprocess
 from pathlib import Path
@@ -113,3 +114,19 @@ def test_classical_lengths_match_can_utils(capture: tuple[Path, list[Observed]])
     assert len(out) == len(classical) > 1000
     for frame, reference in zip(classical, out, strict=True):
         assert frame.bits().total == int(reference), frame
+
+
+@pytest.mark.vcan
+def test_live_monitor_includes_idle_time() -> None:
+    channel = os.environ.get("BUSLOAD_VCAN")
+    if not channel:
+        pytest.skip("set BUSLOAD_VCAN to a Linux vcan interface")
+    result = subprocess.run(
+        [binary("busload-monitor"), "-b", "500k", "-d", "2M", "-i", channel, "-t", "0.5"],
+        capture_output=True,
+        text=True,
+        timeout=5,
+        check=True,
+    )
+    assert "span 0.500000 s" in result.stdout
+    assert "of 5 windows" in result.stdout

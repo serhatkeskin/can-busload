@@ -313,8 +313,11 @@ public:
         }
     }
 
-    int finish() {
-        const double span = last_ - first_;
+    int finish(std::optional<double> stop = std::nullopt) {
+        if (stop) {
+            advance(*stop);
+        }
+        const double span = stop.value_or(last_) - first_;
         if (fullWindows_ == 0 && frames_ > 0) {
             peak_ = 100.0 * windowBusy_ / std::max(span, o_.windowS);
             overWarn_ = peak_ >= o_.warnPct ? 1 : 0;
@@ -431,10 +434,14 @@ int runLive(const Options& o) {
     meter.start(begin);
     canfd_frame raw{};
     char control[CMSG_SPACE(sizeof(timeval))];
+    const auto observationEnd = [&]() {
+        const double current = now();
+        return o.durationS > 0 ? std::min(current, begin + o.durationS) : current;
+    };
     while (!gStop && (o.durationS <= 0 || now() - begin < o.durationS)) {
         pollfd pfd{s, POLLIN, 0};
         if (poll(&pfd, 1, 50) <= 0) {
-            meter.advance(now());
+            meter.advance(observationEnd());
             continue;
         }
         iovec iov{&raw, sizeof raw};
@@ -455,6 +462,9 @@ int runLive(const Options& o) {
                 std::memcpy(&tv, CMSG_DATA(c), sizeof tv);
                 e.timestamp = static_cast<double>(tv.tv_sec) + static_cast<double>(tv.tv_usec) / 1e6;
             }
+        }
+        if (o.durationS > 0 && e.timestamp >= begin + o.durationS) {
+            break;
         }
         e.error = (raw.can_id & CAN_ERR_FLAG) != 0;
         busload::Frame& f = e.frame;
@@ -481,8 +491,10 @@ int runLive(const Options& o) {
         }
         meter.add(e);
     }
+    // Live measurements include idle time on both sides of the traffic.
+    const double stop = observationEnd();
     close(s);
-    return meter.finish();
+    return meter.finish(stop);
 }
 #else
 int runLive(const Options&) {

@@ -46,7 +46,7 @@ def frame_for(message: Message, data: bytes, esi: int) -> can.Message:
 
 
 def _transmit(tx: can.BusABC, frames: Sequence[tuple[int, can.Message]], duration_s: float) -> None:
-    """Schedule periodic frames in nanoseconds, coalescing missed releases per ID."""
+    """Replay periodic frames against absolute deadlines, with a bounded catch-up queue."""
     start = time.monotonic_ns()
     end = start + round(duration_s * 1e9)
     queue = [(start, index) for index in range(len(frames))]
@@ -60,8 +60,11 @@ def _transmit(tx: can.BusABC, frames: Sequence[tuple[int, can.Message]], duratio
             break
         period, frame = frames[index]
         tx.send(frame)
-        # Keep the original phase even if a VM pauses for several periods.
-        next_due = due + (1 + (now - due) // period) * period
+        # Preserve brief scheduling delays in the capture. After a long stall,
+        # retain at most four further releases per ID within a 50 ms horizon.
+        missed = (now - due) // period
+        retained = min(missed, 4, 50_000_000 // period)
+        next_due = due + (1 + missed - retained) * period
         if next_due < end:
             heapq.heappush(queue, (next_due, index))
 
