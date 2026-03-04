@@ -140,19 +140,16 @@ def plot_windows(
             color=color,
             linewidth=1.3,
             zorder=3,
-            label=f"offsets {result.config.offsets.value}: peak {result.peak_window_pct:.0f} %",
+            label=f"{result.config.offsets.value}   mean {result.load_pct:.1f}%   peak {result.peak_window_pct:.0f}%",
         )
-    average = results[0].load_pct
     _reference(ax, warn_pct, f"warning {warn_pct:g} %", end * 1.02)
-    ax.axhline(average, color=TEXT, linewidth=1, zorder=2)
-    ax.text(end * 1.02, average, f"average {average:.1f} %", color=TEXT, fontsize=8, ha="left", va="center")
     window = results[0].config.window_ms
     ax.set_ylim(0, 105)
     ax.set_xlim(window, end * 1.17)
     ax.set_xticks([t for t in range(0, int(end) + 1, 100) if t >= window])
     ax.set_ylabel(f"load in the last {window:g} ms (%)", color=MUTED, fontsize=9)
     ax.set_xlabel("simulated time (ms)", color=MUTED, fontsize=9)
-    _header(ax, f"{network.name} at {results[0].timing.label} bit/s: same average load, different peaks", 3)
+    _header(ax, f"Release offsets on {network.name} at {results[0].timing.label} bit/s", 3)
     _save(fig, path)
 
 
